@@ -1,0 +1,1 @@
+const CONFIG={session:{duration:90,durations:[90,150,180,300,600],pauseWhenHidden:true},drink:{sips:10,manualSip:.05,tapCooldown:450},chat:{maxLength:120,visibleDuration:10000,maxVisible:5,historyLimit:50,cooldown:1500},audio:{master:.6,ambient:.35,effects:.65,crossfade:2},ui:{hideAfter:5000,defaultMode:'coffee',defaultRoom:'office'}};

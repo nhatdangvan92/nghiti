@@ -1,0 +1,13 @@
+NGHỈ TÍ V5.5.1 — Icon controls + Cherry Radio default
+2026-11-26. Node v22.16.0; Chromium via Playwright.
+PASS: real HTTP health, guest cookies, room counts, SSE chat and room isolation, quiet room, duplicate/spam, PII/link and cross-origin checks; SQLite reports and reconnect history.
+PASS: 90, 150, 180, 300, 600s full cycles, 10 auto sips, manual 5% sip, timer independence, refill; twelve office aliases.
+PASS: actual HTTP PWA routes/manifest/icons; simulated service worker offline fallback and API bypass.
+PASS: mocked weather, RSS, radio directory, cache, error handling and optional AI; real API/SSE bot commands and count exclusion.
+PASS: Chromium offline UI 390x844, 360x640, 1280x800, 844x390; persistent icon selects for view/drink/room/radio/music/time; glass hit test, cooldown, room selection, floating chat, bot mute/name rotation, timer, audio and chat expiry.
+PASS: Zen and Office mode, no floating chat, exit, same timer; refill; five independent Web Audio layer gains, preset, quiet-room ambient override; completed session counted once.
+PASS: radio category/search, favorite/recent, mix and statistics persistence (mocked radio, storage shim).
+PASS: pinned Cherry Radio Music 247, autoplay blocked then first user gesture retries, manual stop cancels pending autoplay, music selection cancels pending autoplay (mocked media playback).
+PASS: FM catalogue and switching to music (mocked feed and playback).
+One initial immersive test expected exactly one recent station and failed after adding default radio. Isolated the test from network using a simulated unavailable stream; all immersive assertions then passed. Default playback has its own separate test.
+NOT VERIFIED: actual Cherry radio audio stream (public directory path used, network/token availability not verified); live external radio, RSS, weather, AI; actual phone, PWA installation, full browser/server E2E, production load. Third-party content permissions must be checked before commercial release.

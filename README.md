@@ -1,0 +1,63 @@
+# NGHỈ TÍ V5.5.1 — Immersive Break
+
+Website giải lao tối giản, góc nhìn thứ nhất. Mở trang và nghỉ ngay, không cần đăng ký. Hai đồ uống duy nhất: cà phê đen đá và trà đá. Năm phòng: Sân thượng Office (mặc định), Quán cà phê, Trà đá vỉa hè, Góc mưa, Phòng im lặng. Đồ uống độc lập với phòng. Bản 5.3 là dự án kế thừa 5.2 đã loại bỏ chế độ cũ không phù hợp định hướng.
+
+## Chạy thử
+- Demo HTML độc lập: mở `index.html` trực tiếp bằng Chrome/Edge/Safari. Không cần mạng, không có người chơi thật. Chat chỉ hiển thị nội dung bạn nhập và lời chào bot demo. Bản tin trực tiếp và danh mục radio cần chạy máy chủ. Khi chạy trên HTTP, thêm `?demo=1` nếu muốn demo offline.
+- Online: cài Node.js 22.13+ (khuyến nghị Node 22 LTS). Chạy `START-WINDOWS.bat` hoặc `npm start`. Mở http://localhost:3000. Không cần npm install (không có thư viện ngoài).
+- Test điện thoại cùng Wi-Fi: chạy máy chủ trên PC, dùng `ipconfig` để tìm IPv4 Wi-Fi, mở `http://<IPv4>:3000` trên điện thoại. Cho phép Firewall trên mạng Private đáng tin cậy. Không dùng localhost trên điện thoại.
+- Chạm biểu tượng nhạc để mở âm thanh (trình duyệt yêu cầu thao tác người dùng). Nút ☕ và 🧊 đổi đồ uống; chọn phòng, đài FM và nhạc trực tiếp ở thanh điều khiển; menu ⋯ chỉnh âm lượng. Chạm nền để nhập chat; lịch sử trong menu. Khi kết thúc phiên chọn nghỉ tiếp nếu muốn. Không tự lặp.
+
+## Triển khai online
+Tạo repository GitHub mới, upload toàn bộ nội dung ZIP (không upload ZIP nguyên khối; package.json, render.yaml và server.cjs phải ở thư mục gốc). Render Dashboard → New → Blueprint → kết nối repository → xem lại chi phí → Deploy. Hoặc Web Service với build `npm run build`, start `npm start`, health `/healthz`. Cấu hình mẫu dùng một instance Node và biến NODE_ENV=production để cookie Secure trên HTTPS. Không chạy nhiều instance vì SSE, session, chat lưu trong RAM. Gói free có thể ngủ và mất dữ liệu báo cáo khi redeploy; nếu vận hành thực tế, dùng persistent disk trên gói hỗ trợ, đặt DATA_DIR vào mount path, ví dụ /var/data. Đường link công khai lấy tại dashboard Render sau khi Live. Chưa có hosting công khai sẵn.
+
+## Thành phần và chỉnh sửa
+- `template.html`, `styles.css`, `app.js`, `config.js`, `engine/*` là nguồn chỉnh sửa.
+- `assets/hand-back.webp` và `hand-front.webp`: hai lớp cắt từ concept bàn tay đã thiết kế cho dự án, kết hợp cẳng tay vẽ Canvas. Không dùng ảnh màn hình làm nền. Cả hai ly giữ mức nước, đá, giọt nước và chuyển động độc lập. Texture đồ uống và đáy ly được trích từ hai ảnh mẫu do người dùng cung cấp; đồ họa ly được dựng lại theo góc cầm tay, không sử dụng ảnh nền nguyên khối.
+- `npm run build` tạo lại `index.html` độc lập, nhúng texture WebP bằng data URI. Không sửa trực tiếp HTML đã build nếu muốn thay đổi nguồn.
+- Âm thanh Web Audio stereo tổng hợp: nền năm phòng, chuyển âm lượng mượt, tiếng nhấp, đá, rót và âm thanh môi trường. Phòng im lặng không phát nền. Không dùng bản thu thực. Tạm dừng thời gian và giảm âm thanh khi tab ẩn.
+- `server.cjs`: HTTP/SSE, phiên khách, đếm online thực, lịch sử RAM tối đa 50 tin/phòng, kiểm tra phòng, giới hạn tốc độ, lọc cơ bản, báo cáo SQLite (30 ngày). Không có bảng quản trị và chưa có bộ kiểm duyệt toàn diện.
+- Thời lượng mặc định 90 giây (01:30), có thể chọn 150, 180, 300 hoặc 600 giây; 10 lần nhấp chia đều theo thời lượng; đồng hồ và thanh điều khiển luôn hiện ở chế độ thường (trừ thanh điều khiển tạm ẩn khi nhập chat), tối đa 5 tin nổi trong 10 giây. Tùy chỉnh ở config.js.
+
+## Kiểm thử
+`node session-test.cjs` kiểm tra mô hình thời gian; `npm test` kiểm tra máy chủ thật bằng HTTP/SSE. `python ui-test.py` dùng Playwright/Chromium và HTML ép chế độ offline (chỉ cho kiểm thử, không ảnh hưởng bản bàn giao). Công cụ kiểm thử Python là tùy chọn, không cần để chạy app.
+
+Giới hạn: chưa thử Safari/Android thật, chưa kiểm thử trình duyệt online toàn trình hoặc tải 100 người đồng thời. Chất lượng âm thanh là mô phỏng, chưa phải ASMR thu thực tế. Chưa có hệ thống quản trị/moderation hoàn chỉnh. Cần rà soát pháp lý dịch vụ chat và dữ liệu cá nhân trước khi phát hành công khai.
+
+## V5.4 — Bot, bản tin và radio
+- 12 biệt danh đồng nghiệp ảo luân phiên có biểu tượng ✦ riêng, không được tính là người online. Khi có người kết nối, tự luân phiên lời chào, thời tiết và tin mới mỗi 45 giây; không hoạt động trong phòng im lặng. Tin tự động không có dữ liệu nguồn sẽ được bỏ qua, không tạo tin giả. Người dùng có thể tắt bot trong menu. Gõ `/bot`, `/thoitiet`, `/tintuc` (giới hạn mỗi phòng 45 giây). Xem link nguồn trong Lịch sử trò chuyện hoặc Bản tin hôm nay.
+- Thời tiết mặc định TP. Hồ Chí Minh, dự báo trong ngày theo giờ Việt Nam, nhiệt độ thấp/cao và xác suất mưa tối đa. Đổi địa điểm bằng WEATHER_CITY, WEATHER_LAT, WEATHER_LON ở Render Environment. Nguồn Open-Meteo (https://open-meteo.com/), CC BY 4.0; API free chỉ dành cho mục đích phi thương mại, cần gói thích hợp khi thương mại hóa: https://open-meteo.com/en/terms.
+- Tin mới: RSS chính thức VnExpress https://vnexpress.net/rss/tin-moi-nhat.rss; chỉ tiêu đề và link, không sao chép bài báo. Điều khoản https://vnexpress.net/rss: miễn phí cho cá nhân và tổ chức phi lợi nhuận; cần xin phép nếu sử dụng thương mại/không thuộc phạm vi này. Đặt ENABLE_RSS=0 để tắt nguồn. Không có khẳng định app được VnExpress cấp phép.
+- Bot không cần khóa API để hoạt động theo kịch bản. Để tạo lời chào bằng AI, cấu hình OPENAI_API_KEY và OPENAI_MODEL (tên model có quyền dùng trong tài khoản API) ở môi trường máy chủ, tuyệt đối không ghi khóa vào GitHub hay HTML. API Responses với store=false, chỉ gửi yêu cầu tạo câu chào chung, không gửi chat/biệt danh của người dùng; cache câu chào 10 phút, có fallback nếu lỗi. API có thể mất phí riêng. Bot chưa trả lời câu hỏi tùy ý bằng LLM. ENABLE_BOT=0 tắt bot tự động và lệnh bot phía server.
+- Chọn nhạc và đài FM trực tiếp từ thanh điều khiển; menu ⋯ có âm lượng và nguồn radio. Ba bản nhạc không lời gốc tạo bằng mã, không lấy bản ghi âm hoặc giai điệu bài hát thương mại; nghe được offline. Âm lượng nhạc/radio độc lập với âm thanh môi trường, nút dừng riêng. Radio chỉ phát một kênh/lần, qua URL HTTPS từ Radio Browser (https://www.radio-browser.info/), chỉ lọc kênh báo hoạt động MP3/AAC/OGG không dùng HLS; không proxy/rebroadcast. Không đảm bảo tất cả kênh VOV có trong danh mục hay phát được ở mọi trình duyệt. Có link trang chính thức VOV Media https://vovmedia.vn/radio/ khi stream không hoạt động. Radio không mặc nhiên miễn bản quyền; kiểm tra quyền nhúng/phát trước khi phát hành thương mại. Nhạc và radio chỉ phát sau thao tác người dùng, radio dừng khi tab ẩn. Không có đồng bộ cùng nghe giữa người dùng.
+- API cache: thời tiết 30 phút, RSS 10 phút, radio 60 phút; lỗi upstream hiển thị trạng thái chưa lấy được dữ liệu. Bản demo offline không tạo thời tiết hoặc tin tức giả. Bản test chưa xác minh nguồn trực tiếp do DNS của môi trường kiểm thử bị chặn.
+- Kiểm thử bổ sung: `node feed-test.cjs`, `node bot-server-test.cjs`, `python media-test.py`. File test-feed-preload.cjs chỉ là fixture kiểm thử, không được sử dụng khi npm start. Bài kiểm thử bot server dùng nguồn giả lập được đánh dấu rõ. Chưa thử API AI thật (không có API key), radio thực tế, Safari/iPhone/Android thật.
+
+## V5.4.1 — Điều khiển nhanh
+- Chọn không gian, FM và nhạc ngay màn hình chính, có nút dừng phát riêng. FM tự tải danh mục khi mở bản online; có mục tải lại. Bản demo ngoại tuyến chỉ phát nhạc tự tạo, không lấy danh mục FM.
+- 12 biệt danh văn phòng luân phiên (ví dụ Chị Hạnh Kế toán, Anh Minh IT), biểu tượng ✦ trước tên hiển thị trên chat và lịch sử, có chú giải đồng nghiệp ảo. Tất cả dùng UID bot cũ để bật/tắt và không tính vào online.
+- Chạm trực tiếp phần ly để nhấp 5% dung tích ban đầu, có giới hạn 450ms giữa các lần chạm. Không mở chat khi chạm ly. Nhấp tự động 10% sau mỗi 1/10 thời lượng phiên cho đến khi hết nước. Chạm ly không thay đổi đồng hồ; hết nước sớm vẫn chờ hết phiên hoặc chọn bắt đầu phiên mới từ cài đặt.
+
+## V5.4.2 — Icon và thời lượng nghỉ
+- Bốn icon chọn nhanh: không gian, radio FM, nhạc, đồng hồ. Chạm icon mở danh sách native của trình duyệt/điện thoại.
+- 01:30 mặc định mỗi lần mở trang; giữ thêm 02:30 từ bản trước, 03:00, 05:00, 10:00. Đổi thời lượng bắt đầu phiên mới với ly đầy; chọn nghỉ tiếp giữ thời lượng hiện tại. Đổi phòng không đặt lại thời gian.
+- Bỏ hậu tố chữ Bot sau tên; biểu tượng ✦ và chú giải Đồng nghiệp ảo vẫn hiển thị để không gây nhầm lẫn với người thật.
+
+## V5.5 — Immersive Break
+- Menu ⋯ → Zen: chỉ giữ ly nước và âm thanh, không hiện chat/đồng hồ; thoát bằng ×, Esc hoặc chạm hai lần nền. Office: chỉ hiện đồng hồ và trạng thái nhạc/radio, có nút dừng nhạc và thoát. Cả hai giữ nguyên phiên đang chạy.
+- Bộ trộn âm thanh: 5 lớp tổng hợp mưa, gió, phố, quán cà phê, quạt; chỉnh riêng, lưu cấu hình trên thiết bị; hai preset. Bật ♫ để nghe. Phối âm riêng thay nền mặc định của phòng; phòng im lặng luôn tắt nền, nhạc chủ động chọn vẫn độc lập. Âm lượng nhạc/radio riêng.
+- Radio: icon FM → Thư viện radio, hoặc ⋯ → Âm lượng nhạc / radio & nguồn phát. Chọn Việt Nam hoặc Quốc tế, tải danh mục, lọc theo tên/từ khóa/thể loại dựa trên metadata nhà cung cấp. Mỗi kho tối đa 60 stream phù hợp trong kết quả tải; danh mục không phải toàn bộ đài thế giới. ♥ lưu yêu thích, nghe gần đây lưu 20 kênh đã phát thành công. Lưu cục bộ, không phát tự động khi tải trang. Không relay radio; quyền phát và khả năng phát thật cần kiểm tra.
+- Thống kê: menu ⋯ → Thống kê giải lao. Đếm phiên hoàn thành (không tính khi dừng/đổi đồ uống/đổi thời lượng trước lúc kết thúc), giây đã nghỉ, số ngày, 7 ngày gần nhất theo giờ Việt Nam. LocalStorage, không đồng bộ thiết bị, có nút xóa.
+- ↻ rót nước: làm đầy ly, không đổi đồng hồ; các lần nhấp tự động tiếp theo vẫn giữ nhịp 10 lần/phiên. Có thể còn nước khi hết giờ nếu đã rót thêm. Khi phiên kết thúc, dùng Nghỉ tiếp để bắt đầu mới.
+- PWA: `manifest.webmanifest`, `sw.js`, icon 192/512. Mở HTTPS hoặc localhost, menu ⋯ → Cài ứng dụng; Safari iPhone dùng Chia sẻ → Thêm vào MH chính. Service worker lưu trang offline riêng không có cookie phiên, icon và manifest; không cache chat, SSE, bản tin, stream. Khi mất mạng và tải lại trang, dùng bản demo offline; khi có mạng tải lại để vào online. File HTML tải riêng không cài được PWA.
+- `node pwa-test.cjs`: HTTP routes thật, mô phỏng service worker cache lifecycle; `python immersive-test.py`: giao diện, Web Audio, radio mock, serialize/restore LocalStorage qua storage shim. Không phải kiểm thử cài PWA trên thiết bị thật.
+- Giữ nguyên 5 phòng, 2 đồ uống, các thời lượng, icon, chat nổi và đồng nghiệp ảo. Không thêm nội dung thuốc lá.
+
+## V5.5.1 — Icon controls
+- Thanh icon ngoài màn hình: nút chế độ (Normal / Zen / Office), nút đồ uống (Cà phê đen đá / Trà đá). Chọn đồ uống mới vẫn bắt đầu phiên mới như V5.5.
+- Thoát Zen/Office bằng nút × (hoặc Escape; Zen còn có chạm đúp nền). Đồng hồ không reset khi đổi chế độ.
+- Bỏ dòng chú thích AI trên header; giữ dấu ✦ trước tên, chú giải trong lịch sử chat và tùy chọn ẩn tin AI trong cài đặt.
+- Không đổi dữ liệu lưu cục bộ; tăng phiên bản cache PWA để nhận giao diện mới.
+
+### Radio mặc định (V5.5.1)
+Cherry Radio Music 247 được ghim sẵn trong danh sách (kể cả demo HTML); ứng dụng thử phát khi mở trang. Nếu autoplay bị chặn, chạm nền hoặc ly lần đầu để bật. Có thể chọn kênh khác, nhạc hoặc dừng phát. Không tự bật lại sau khi đã dừng trong phiên trang. Radio cần Internet, danh mục mở rộng cần máy chủ. Nguồn stream HTTPS tham khảo: https://www.freqtrail.com/stations/VN (đường dẫn stream không kèm token tạm). Chưa xác nhận phát thật trong môi trường kiểm thử, và cần xác nhận quyền nhúng/phát trước khi công bố thương mại.
