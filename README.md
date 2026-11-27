@@ -1,4 +1,4 @@
-# V5.6.1 – Quiet Guide & Header Menu
+# V5.6.2 – Quiet Guide & Header Menu
 
 Gợi ý sử dụng nhỏ 11–13 px, mờ hơn chat, giữ hiệu ứng từ dưới lên. Nút ⋯ chuyển lên góc trên trái cạnh tên trang. Chủ đề chuyện phiếm giữ kiểu chữ cũ. Dùng cùng cấu hình Render/Turso và tên miền.
 
@@ -104,3 +104,8 @@ Cherry Radio Music 247 được ghim sẵn trong danh sách (kể cả demo HTML
 
 ## V5.5.4.1 — Gợi ý giữa màn hình
 Gợi ý cục bộ tách riêng khỏi chat, chữ Georgia/serif nghiêng vàng kem, trôi từ dưới lên theo trục giữa trong 9 giây, lần lượt 5 mẹo, cách nhau 12,5 giây. Không hiện trong Zen, Office, phòng im lặng hoặc lúc nhập chat/mở hộp thoại. Không gửi mẹo lên máy chủ. Tôn trọng chế độ giảm chuyển động. Giữ tên miền và cấu hình Render hiện tại.
+
+### V5.6.2 – Icon Rail
+- Chuyện phiếm, Cụng ly, Hộp thư: ba icon dọc ngay dưới nút chọn thời gian góc phải; chuông thông báo ở thanh dưới.
+- Gợi ý và chủ đề ngày dùng system-ui, -apple-system, sans-serif giống chat, không dùng Georgia; giữ cỡ nhỏ/độ mờ của gợi ý và hiệu ứng từ dưới lên.
+- Giữ nguyên cấu hình Render, Turso và tên miền. Upload toàn bộ source, commit và kiểm tra Auto-Deploy. Cache PWA đã đổi phiên bản.

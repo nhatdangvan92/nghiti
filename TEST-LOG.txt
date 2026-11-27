@@ -1,44 +1,8 @@
-V5.6.1 — kiểm thử mới (không phải log kế thừa)
-
-PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 320 568
-PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 390 844
-PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 1280 800
-PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 844 390
-PASS reduced-motion fallback
-
-
-> nghi-ti-office-break@5.6.1 test
-> node test.cjs
-
-PASS: health, independent guest cookies, HTML
-PASS: guest identities and real room counts
-PASS: real SSE chat, room isolation, quiet room, duplicate/spam, PII/link and cross-origin blocking
-(node:6446) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-PASS: report persistence and deduplication
-PASS: disconnect/reconnect, retained history in process
-PASS: office room and isolation
-PASS: street room and five room counts
-
-> nghi-ti-office-break@5.6.1 test:social
-> node social-test.cjs && node social-store-test.cjs
-
-PASS 365 unique prompts, Vietnam midnight
-(node:6481) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-(node:6488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-PASS daily posting, duplicate prevention, moderation, origin, idempotent hearts
-PASS anonymous letter daily limit, assignment, no self, read/heart notices
-PASS true multiplayer SSE, room isolation, authorization, replay, opt-out
-PASS reports deduplicate, auto-hide after three unique reports
-(node:6502) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-PASS data + anonymous identity + notice state survive real server restart with retained SQLite directory
-(node:6528) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-PASS Turso HTTP adapter: encoded auth, parameter binding, remote schema, new local instance retains mock remote data, failure does not silently fall back (mock endpoint, not real Turso)
-PASS: actual HTTP PWA routes, manifest, icons, offline HTML without guest cookie
-PASS: simulated service worker lifecycle, offline fallback and API bypass; not a real browser install
-
-Chưa kiểm thử Render/Turso thật hoặc Safari iPhone.
+NGHI TI V5.6.2 — Icon Rail
+Base: V5.6.1 Quiet Guide
+PASS node build.cjs
+PASS guide-ui-test.py: Chromium 320x568, 390x844, 1280x800, 844x390; icon-only community buttons stacked under duration; notification remains in bottom dock; matching font family with chat and daily dialog; smaller/fainter guide; centered upward animation; menu, quiet/zen, timer and drink; reduced-motion fallback.
+PASS node test.cjs: HTTP, cookies, real SSE chat, room isolation, moderation, reports, reconnection.
+PASS npm run test:social: 365 prompts, Vietnam midnight, daily posts, hearts, letters, notifications, real multiplayer SSE, reports, restart with retained SQLite, mock Turso adapter.
+PASS python social-ui-test.py: two Chromium clients via HTTP/SSE bridge; daily, hearts, letters, notifications, invitation, effect, sip and oscillator; compact and landscape layouts. Playwright emitted a TargetClosedError during test teardown after assertions passed.
+Not tested: live Render deployment, actual iPhone/Safari, live Turso, real radio stream.
