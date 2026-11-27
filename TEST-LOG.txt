@@ -1,8 +1,14 @@
-NGHI TI V5.6.2 — Icon Rail
-Base: V5.6.1 Quiet Guide
+NGHỈ TÍ V5.6.3 — kiểm thử bản cập nhật
 PASS node build.cjs
-PASS guide-ui-test.py: Chromium 320x568, 390x844, 1280x800, 844x390; icon-only community buttons stacked under duration; notification remains in bottom dock; matching font family with chat and daily dialog; smaller/fainter guide; centered upward animation; menu, quiet/zen, timer and drink; reduced-motion fallback.
-PASS node test.cjs: HTTP, cookies, real SSE chat, room isolation, moderation, reports, reconnection.
-PASS npm run test:social: 365 prompts, Vietnam midnight, daily posts, hearts, letters, notifications, real multiplayer SSE, reports, restart with retained SQLite, mock Turso adapter.
-PASS python social-ui-test.py: two Chromium clients via HTTP/SSE bridge; daily, hearts, letters, notifications, invitation, effect, sip and oscillator; compact and landscape layouts. Playwright emitted a TargetClosedError during test teardown after assertions passed.
-Not tested: live Render deployment, actual iPhone/Safari, live Turso, real radio stream.
+PASS node chat-ai-test.cjs: adaptive policy, quiet/crowded rooms, opt-out, cooldown, cap, marked replies, mock API, filtered output
+PASS node chat-ai-sse-test.cjs: actual local HTTP/SSE, AI conversation reply, one real online guest remains one
+PASS node test.cjs: guest identity, real counts, isolation, spam, reports and reconnect
+PASS node social-test.cjs: 365 prompts, daily posting, letters, likes, notices, cheers and reports, retained SQLite restart
+PASS node social-store-test.cjs: mock Turso adapter
+PASS node bot-server-test.cjs: commands, feeds and radio using mock upstream
+PASS node pages-test.cjs: local upstream proxy, SSE/chat/feedback
+PASS node session-test.cjs: duration, sip, refill and aliases
+PASS node pwa-test.cjs: HTTP PWA assets and simulated offline service worker
+PASS python ai-ui-test.py: Chromium 320x568, 390x844, 1280x800, 844x390; disclosure, marker, mute/opt-out, composer layout
+Warnings: Node experimental SQLite, existing Pages ESM module warning.
+Not tested: live OpenAI API, real Turso, production Render, iPhone Safari, live radio. UI test uses offline demo with mocked audio and injected AI message. SSE integration uses fallback, not a paid API.
