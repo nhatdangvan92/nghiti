@@ -1,3 +1,11 @@
+# V5.6.1 – Quiet Guide & Header Menu
+
+Gợi ý sử dụng nhỏ 11–13 px, mờ hơn chat, giữ hiệu ứng từ dưới lên. Nút ⋯ chuyển lên góc trên trái cạnh tên trang. Chủ đề chuyện phiếm giữ kiểu chữ cũ. Dùng cùng cấu hình Render/Turso và tên miền.
+
+# V5.6 – Social Break
+
+Xem [hướng dẫn V5.6](HUONG-DAN-V5.6.md) để cập nhật và bật lưu trữ cộng đồng lâu dài. Các phần dưới là tài liệu những phiên bản trước, giữ lại để tham khảo.
+
 # NGHỈ TÍ V5.5.1 — Immersive Break
 
 Website giải lao tối giản, góc nhìn thứ nhất. Mở trang và nghỉ ngay, không cần đăng ký. Hai đồ uống duy nhất: cà phê đen đá và trà đá. Năm phòng: Sân thượng Office (mặc định), Quán cà phê, Trà đá vỉa hè, Góc mưa, Phòng im lặng. Đồ uống độc lập với phòng. Bản 5.3 là dự án kế thừa 5.2 đã loại bỏ chế độ cũ không phù hợp định hướng.

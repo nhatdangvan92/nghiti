@@ -2,7 +2,7 @@
 function getLocal(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function putLocal(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 function showPanel(id){$('settings').close();$(id).showModal()}
-function setView(v){if(!['normal','zen','office'].includes(v))return;viewMode=v;$('viewSelect').value=v;closeComposer();clearFloating();$('app').dataset.view=v;$('officeView').hidden=v!=='office';$('exitView').hidden=v==='normal';$('exitView').setAttribute('aria-label',v==='zen'?'Thoát Zen Mode':'Thoát Office Mode');if(v==='normal'){wake();if(typeof queueGuideTips==='function')queueGuideTips(true)}}
+function setView(v){if(!['normal','zen','office'].includes(v))return;viewMode=v;$('viewSelect').value=v;closeComposer();clearFloating();$('app').dataset.view=v;$('officeView').hidden=v!=='office';$('exitView').hidden=v==='normal';$('exitView').setAttribute('aria-label',v==='zen'?'Thoát Zen Mode':'Thoát Office Mode');if(typeof socialPresence==='function')socialPresence();if(v==='normal'){wake();if(typeof queueGuideTips==='function')queueGuideTips(true)}}
 $('viewSelect').onchange=()=>setView($('viewSelect').value);$('exitView').onclick=()=>setView('normal');$('officeStop').onclick=()=>$('musicStop').click();
 $('scene').addEventListener('dblclick',()=>{if(viewMode==='zen')setView('normal')});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewMode!=='normal')setView('normal')});
 $('refill').onclick=()=>{if(session.refill()){audio.play('pour',mode);status('Đã rót thêm nước · Giữ nguyên thời gian.')}else status('Phiên đã kết thúc · Bấm Nghỉ tiếp.')};

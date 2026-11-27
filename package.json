@@ -1,6 +1,6 @@
 {
   "name": "nghi-ti-office-break",
-  "version": "5.5.4.1",
+  "version": "5.6.1",
   "private": true,
   "engines": {
     "node": ">=22.13 <25"
@@ -9,6 +9,7 @@
     "start": "node server.cjs",
     "test": "node test.cjs",
     "build": "node build.cjs",
-    "build:pages": "node build.cjs --pages"
+    "build:pages": "node build.cjs --pages",
+    "test:social": "node social-test.cjs && node social-store-test.cjs"
   }
 }
