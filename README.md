@@ -69,11 +69,11 @@ Cherry Radio Music 247 được ghim sẵn trong danh sách (kể cả demo HTML
 - Cập nhật: upload toàn bộ file đã giải nén vào repository nghiti hiện tại, commit main; Build npm run build, Start npm start, giữ biến môi trường. Service worker cache đổi phiên bản; reload trang nếu còn giao diện cũ.
 - Open Graph 1200×630 tại /og-cover.png. Facebook có thể giữ cache ảnh cũ; dùng Sharing Debugger để scrape lại sau deploy. Zalo/Messenger phụ thuộc ứng dụng đã cài và Web Share API; không đảm bảo đăng trực tiếp. Bản demo chỉ thử giao diện, không gửi góp ý thật. Chưa kiểm thử chia sẻ thực tế trên thiết bị hoặc stream FM.
 
-## V5.5.3 — Instant Loading (mục này thay thế hướng dẫn triển khai và autoplay cũ)
+## V5.5.4 — Bac Xiu & Guide (mục này thay thế hướng dẫn triển khai và autoplay cũ)
 
 ### A. Cập nhật máy chủ Render trước
 1. Giải nén ZIP và upload toàn bộ nội dung (bao gồm `functions/`, `vendor/`, `assets/`, `engine/`) vào repository GitHub `nhatdangvan92/nghiti`, nhánh main. Không upload ZIP nguyên khối; package.json nằm ở gốc. Không cần tạo Render service mới. Nếu dùng giao diện GitHub upload, giữ đúng thư mục con, hoặc dùng GitHub Desktop để copy đè file vào repository rồi Commit/Push. Không xóa các file dữ liệu hoặc cấu hình bí mật. GitHub public không được chứa API key.
-2. Render Auto Deploy (hoặc Manual Deploy → Deploy latest commit). Giữ Build Command `npm run build`, Start Command `npm start`, Health Check `/healthz`, Node 22 hiện tại, các biến môi trường cũ. Xác nhận log `NGHI TI V5.5.3` và URL https://nghiti.onrender.com/healthz trả JSON `{"ok":true}`. Đường dẫn cũ vẫn dùng được; vẫn có cold start nếu vào trực tiếp.
+2. Render Auto Deploy (hoặc Manual Deploy → Deploy latest commit). Giữ Build Command `npm run build`, Start Command `npm start`, Health Check `/healthz`, Node 22 hiện tại, các biến môi trường cũ. Xác nhận log `NGHI TI V5.5.4` và URL https://nghiti.onrender.com/healthz trả JSON `{"ok":true}`. Đường dẫn cũ vẫn dùng được; vẫn có cold start nếu vào trực tiếp.
 3. SQLite và chat RAM có thể mất khi redeploy/gói Free; sao lưu dữ liệu cần giữ trước khi cập nhật nếu có phương thức truy cập. Không có migrate dữ liệu giữa hai origin trình duyệt; cài đặt local, thống kê, PWA cũ sẽ không tự chuyển sang domain mới. Chat online hai domain vẫn dùng chung backend/phòng.
 
 ### B. Tạo Cloudflare Pages (chỉ làm một lần)
