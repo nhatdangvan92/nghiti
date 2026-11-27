@@ -1,13 +1,64 @@
-NGHỈ TÍ V5.5.1 — Icon controls + Cherry Radio default
-2026-11-26. Node v22.16.0; Chromium via Playwright.
-PASS: real HTTP health, guest cookies, room counts, SSE chat and room isolation, quiet room, duplicate/spam, PII/link and cross-origin checks; SQLite reports and reconnect history.
-PASS: 90, 150, 180, 300, 600s full cycles, 10 auto sips, manual 5% sip, timer independence, refill; twelve office aliases.
-PASS: actual HTTP PWA routes/manifest/icons; simulated service worker offline fallback and API bypass.
-PASS: mocked weather, RSS, radio directory, cache, error handling and optional AI; real API/SSE bot commands and count exclusion.
-PASS: Chromium offline UI 390x844, 360x640, 1280x800, 844x390; persistent icon selects for view/drink/room/radio/music/time; glass hit test, cooldown, room selection, floating chat, bot mute/name rotation, timer, audio and chat expiry.
-PASS: Zen and Office mode, no floating chat, exit, same timer; refill; five independent Web Audio layer gains, preset, quiet-room ambient override; completed session counted once.
-PASS: radio category/search, favorite/recent, mix and statistics persistence (mocked radio, storage shim).
-PASS: pinned Cherry Radio Music 247, autoplay blocked then first user gesture retries, manual stop cancels pending autoplay, music selection cancels pending autoplay (mocked media playback).
-PASS: FM catalogue and switching to music (mocked feed and playback).
-One initial immersive test expected exactly one recent station and failed after adding default radio. Isolated the test from network using a simulated unavailable stream; all immersive assertions then passed. Default playback has its own separate test.
-NOT VERIFIED: actual Cherry radio audio stream (public directory path used, network/token availability not verified); live external radio, RSS, weather, AI; actual phone, PWA installation, full browser/server E2E, production load. Third-party content permissions must be checked before commercial release.
+
+> nghi-ti-office-break@5.5.3 test
+> node test.cjs
+
+PASS: health, independent guest cookies, HTML
+PASS: guest identities and real room counts
+PASS: real SSE chat, room isolation, quiet room, duplicate/spam, PII/link and cross-origin blocking
+(node:1576) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: report persistence and deduplication
+PASS: disconnect/reconnect, retained history in process
+PASS: office room and isolation
+PASS: street room and five room counts
+PASS: 90s full cycle, 10 automatic sips, reset and step independence
+PASS: 150s full cycle, 10 automatic sips, reset and step independence
+PASS: 180s full cycle, 10 automatic sips, reset and step independence
+PASS: 300s full cycle, 10 automatic sips, reset and step independence
+PASS: 600s full cycle, 10 automatic sips, reset and step independence
+PASS: default 90s, manual 5% sips, empty glass does not end timer
+PASS: twelve rotating office aliases, stable bot UID and flag
+PASS: refill restores glass without resetting countdown; residual water at session end
+PASS: actual HTTP PWA routes, manifest, icons, offline HTML without guest cookie
+PASS: simulated service worker lifecycle, offline fallback and API bypass; not a real browser install
+(node:1627) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: public Open Graph image 1200x630; feedback validation, origin, rate limit, SQLite persistence
+PASS: forecast today, RSS parser/source, invalid URL rejection, HTTPS radio filter, cache and request coalescing (fixtures)
+PASS: network errors and stale weather do not invent news or forecast
+PASS: fallback and optional AI-generated greeting (mocked AI, no user chat forwarded)
+PASS: health, independent guest cookies, HTML
+PASS: guest identities and real room counts
+PASS: real SSE chat, room isolation, quiet room, duplicate/spam, PII/link and cross-origin blocking
+(node:1561) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: report persistence and deduplication
+PASS: disconnect/reconnect, retained history in process
+PASS: office room and isolation
+PASS: street room and five room counts
+PASS: HTTP feed/radio endpoints and actual SSE bot commands, bot excluded from user count, room isolation (mock upstream)
+PASS: autoplay blocked, welcome pauses timer, trusted button retry, stop persists (mocked media)
+PASS: silent entry and persisted radio off across page loads
+PASS: autoplay allowed, no welcome overlay
+PASS: stream unavailable does not block entry
+PASS: main-screen FM catalogue, station selection and switching to music (mocked feed and radio playback)
+PASS simulated UI 360 640
+PASS simulated UI 390 844
+PASS simulated UI 844 390
+PASS simulated UI 1280 800
+PASS invite room parsing (simulated query)
+PASS: Zen and Office views, no floating chat, exit, same timer
+PASS: refill without timer reset, subsequent auto sip
+PASS: five independent Web Audio layer gains, preset, quiet room override
+PASS: completed session counted exactly once, correct duration
+PASS: radio category/search, favorite, recent (mock playback)
+PASS: mix, radio favorites/recent and stats serialize and restore across new page (storage shim)
+PASS: chat expires, controls remain visible after idle
+PASS: 390x844 persistent selects, glass hit test both modes, cooldown, room, floating chat, bot rotation/mute, music, offline FM state, sound and timer (Chromium offline)
+PASS: 360x640 persistent selects, glass hit test both modes, cooldown, room, floating chat, bot rotation/mute, music, offline FM state, sound and timer (Chromium offline)
+PASS: 1280x800 persistent selects, glass hit test both modes, cooldown, room, floating chat, bot rotation/mute, music, offline FM state, sound and timer (Chromium offline)
+PASS: 844x390 persistent selects, glass hit test both modes, cooldown, room, floating chat, bot rotation/mute, music, offline FM state, sound and timer (Chromium offline)
+PASS: Pages proxy cold-start HTML→503, route/method/origin/body checks, real HTTP SSE cookie/chat/feedback streaming (local upstream)
+PASS: five QR decoded for Render origin; five QR decoded for proposed Pages origin
+PASS: static Pages UI while backend unavailable, drink/timer/radio mock/share/feedback guard, connection recovery (mocked EventSource)
+LIMITS: Cloudflare/Render deployment not performed; real iPhone/Safari/Zalo/social/stream and live SSE through Cloudflare not verified. Existing UI tests use mocked media and local offline document. Local SQLite on Free is not durable. No load test.

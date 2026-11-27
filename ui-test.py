@@ -14,20 +14,20 @@ with sync_playwright() as p:
   assert page.evaluate('Array.from(document.querySelectorAll(".icon-select select")).every(s=>getComputedStyle(s).opacity==="0")')
   for duration in [150,180,300,600,90]:
    page.locator('#durationSelect').select_option(str(duration));assert page.evaluate(f'session.duration==={duration} && session.amount===1 && session.elapsed<1');assert page.locator('#timer').inner_text()==f'{duration//60:02d}:{duration%60:02d}'
-  if w==390:page.screenshot(path='/mnt/data/NGHI-TI-V5.5.1-mobile.png')
-  if w==1280:page.screenshot(path='/mnt/data/NGHI-TI-V5.5.1-desktop.png')
+  if w==390:page.screenshot(path='/tmp/NGHI-TI-V5.5.3-mobile.png')
+  if w==1280:page.screenshot(path='/tmp/NGHI-TI-V5.5.3-desktop.png')
   def sip():
    xy=page.evaluate('({x:renderer.hit.cx,y:renderer.hit.cy})');page.mouse.click(xy['x'],xy['y'])
   sip();assert page.evaluate('session.amount===.95 && session.elapsed<5');assert page.locator('#composer').is_hidden()
   sip();assert page.evaluate('session.amount===.95')
   page.wait_for_timeout(470);sip();assert page.evaluate('session.amount===.90')
   page.locator('#drinkSelect').select_option('tea');assert page.evaluate('mode==="tea" && session.amount===1');page.wait_for_timeout(150);sip();assert page.evaluate('session.amount===.95')
-  if w==390:page.wait_for_timeout(800);page.screenshot(path='/mnt/data/NGHI-TI-V5.5.1-tea.png')
+  if w==390:page.wait_for_timeout(800);page.screenshot(path='/tmp/NGHI-TI-V5.5.3-tea.png')
   page.locator('#room').select_option('quiet');assert page.locator('#openchat').is_hidden();assert page.evaluate('room==="quiet"')
   page.locator('#room').select_option('street');assert page.evaluate('room==="street" && audio.room==="street"');page.locator('#room').select_option('rain')
   page.mouse.click(w*.45,80);assert page.locator('#composer').is_visible();page.locator('#message').fill('Nghỉ tí thôi!');page.locator('#send').click();assert page.locator('.floating-msg').count()==1;assert page.locator('#composer').is_hidden()
   page.evaluate('localBot();localBot();');assert page.locator('.floating-msg.bot').count()==2;names=page.locator('.floating-msg.bot small').all_text_contents();assert len(set(names))==2 and all('Bot' not in x and x.startswith('✦ ') for x in names)
-  if w==390:page.wait_for_timeout(900);page.screenshot(path='/mnt/data/NGHI-TI-V5.5.1-bot.png')
+  if w==390:page.wait_for_timeout(900);page.screenshot(path='/tmp/NGHI-TI-V5.5.3-bot.png')
   page.locator('#trackSelect').select_option('0');page.wait_for_timeout(400);assert page.evaluate('music.kind==="music" && music.ctx.state==="running" && music.step>0')
   page.locator('#musicStop').click();assert page.evaluate('music.kind==="off" && music.tick===null');assert page.locator('#trackSelect').input_value()==''
   page.locator('#radioSelect').select_option('load');assert 'FM mở rộng cần máy chủ' in page.locator('#musicStatus').inner_text()
