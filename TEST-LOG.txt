@@ -1,14 +1,96 @@
-NGHỈ TÍ V5.6.3 — kiểm thử bản cập nhật
-PASS node build.cjs
-PASS node chat-ai-test.cjs: adaptive policy, quiet/crowded rooms, opt-out, cooldown, cap, marked replies, mock API, filtered output
-PASS node chat-ai-sse-test.cjs: actual local HTTP/SSE, AI conversation reply, one real online guest remains one
-PASS node test.cjs: guest identity, real counts, isolation, spam, reports and reconnect
-PASS node social-test.cjs: 365 prompts, daily posting, letters, likes, notices, cheers and reports, retained SQLite restart
-PASS node social-store-test.cjs: mock Turso adapter
-PASS node bot-server-test.cjs: commands, feeds and radio using mock upstream
-PASS node pages-test.cjs: local upstream proxy, SSE/chat/feedback
-PASS node session-test.cjs: duration, sip, refill and aliases
-PASS node pwa-test.cjs: HTTP PWA assets and simulated offline service worker
-PASS python ai-ui-test.py: Chromium 320x568, 390x844, 1280x800, 844x390; disclosure, marker, mute/opt-out, composer layout
-Warnings: Node experimental SQLite, existing Pages ESM module warning.
-Not tested: live OpenAI API, real Turso, production Render, iPhone Safari, live radio. UI test uses offline demo with mocked audio and injected AI message. SSE integration uses fallback, not a paid API.
+NGHỈ TÍ V5.7 – Growth & Viral | 2026-11-27 | Node 22.16.0, Chromium headless
+Build Render + Pages: PASS. GA/Turso/OpenAI live credentials and deployment not tested.
+
+--- ai-ui.log ---
+PASS: chat disclosure, AI marker, opt-out, layout 320 568
+PASS: chat disclosure, AI marker, opt-out, layout 390 844
+PASS: chat disclosure, AI marker, opt-out, layout 1280 800
+PASS: chat disclosure, AI marker, opt-out, layout 844 390
+
+--- ai.log ---
+PASS: adaptive scheduling, quiet/crowded rooms, opt-out, cooldown, budget, marked replies, mock API and output filter
+PASS: actual HTTP/SSE conversation, AI marked, online count remains one
+
+--- core.log ---
+PASS: health, independent guest cookies, HTML
+PASS: guest identities and real room counts
+PASS: real SSE chat, room isolation, quiet room, duplicate/spam, PII/link and cross-origin blocking
+(node:2772) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: report persistence and deduplication
+PASS: disconnect/reconnect, retained history in process
+PASS: office room and isolation
+PASS: street room and five room counts
+PASS: actual HTTP PWA routes, manifest, icons, offline HTML without guest cookie
+PASS: simulated service worker lifecycle, offline fallback and API bypass; not a real browser install
+(node:2895) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: public Open Graph image 1200x630; feedback validation, origin, rate limit, SQLite persistence
+(node:2769) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///mnt/data/v57work/functions/api/%5B%5Bpath%5D%5D.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /mnt/data/v57work/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: Pages proxy cold-start HTML→503, route/method/origin/body checks, real HTTP SSE cookie/chat/feedback streaming (local upstream)
+
+--- growth-ui.log ---
+PASS Chromium 390 844 SEO/blog, consent, simulated GA, root navigation
+PASS Chromium 320 700 SEO/blog, consent, simulated GA, root navigation
+PASS Chromium 1280 800 SEO/blog, consent, simulated GA, root navigation
+PASS Chromium 844 390 SEO/blog, consent, simulated GA, root navigation
+PASS admin dashboard rendering, no page errors
+
+--- guide.log ---
+PASS: 90s full cycle, 10 automatic sips, reset and step independence
+PASS: 150s full cycle, 10 automatic sips, reset and step independence
+PASS: 180s full cycle, 10 automatic sips, reset and step independence
+PASS: 300s full cycle, 10 automatic sips, reset and step independence
+PASS: 600s full cycle, 10 automatic sips, reset and step independence
+PASS: default 90s, manual 5% sips, empty glass does not end timer
+PASS: twelve rotating office aliases, stable bot UID and flag
+PASS: refill restores glass without resetting countdown; residual water at session end
+PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 320 568
+PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 390 844
+PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 1280 800
+PASS centered guide, upward animation, separate chat, quiet/zen, drink/timer: 844 390
+PASS reduced-motion fallback
+
+--- instant-ui.log ---
+PASS: static Pages UI while backend unavailable, drink/timer/radio mock/share/feedback guard, connection recovery (mocked EventSource)
+
+--- sharing-ui.log ---
+PASS simulated UI 360 640
+PASS simulated UI 390 844
+PASS simulated UI 844 390
+PASS simulated UI 1280 800
+PASS invite room parsing (simulated query)
+
+--- social-ui.log ---
+(node:2948) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Chromium desktop/mobile 2 clients via HTTP/SSE bridge: daily answers, hearts, letters, notifications, invitation, synced effect, sip and clink audio oscillator
+PASS compact 320px and landscape 844x390; no JS exceptions
+
+--- social.log ---
+PASS 365 unique prompts, Vietnam midnight
+(node:2774) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS daily posting, duplicate prevention, moderation, origin, idempotent hearts
+PASS anonymous letter daily limit, assignment, no self, read/heart notices
+PASS true multiplayer SSE, room isolation, authorization, replay, opt-out
+PASS reports deduplicate, auto-hide after three unique reports
+(node:2849) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS data + anonymous identity + notice state survive real server restart with retained SQLite directory
+(node:2871) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS Turso HTTP adapter: encoded auth, parameter binding, remote schema, new local instance retains mock remote data, failure does not silently fall back (mock endpoint, not real Turso)
+(node:2770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS 20 landing pages + 15 articles, unique paths, 39 canonical sitemap URLs, robots, meta, 35 OG images 1200×630, HEAD, 404
+PASS opt-in analytics, dedupe, source/referral, self-ref excluded, privacy hash, secure admin
+PASS explicit consent, default private, XSS escaped, unauthorized revoke rejected by ownership, author revoke, report-hide, daily question sharing
+PASS admin disabled by default, retained SQLite analytics and revoked share after restart
+
+Browser sandbox: direct loopback navigation blocked; growth UI test used synthetic HTTPS/storage plus host HTTP forwarding and simulated GA tag; multiplayer used actual local SSE via bridge. Mobile layout tested in Chromium, not physical iPhone. Test screenshots use local test data. SQLite experimental and module format warnings are informational.

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /offline.html
+Sitemap: https://nghiti.onrender.com/sitemap.xml

@@ -4,7 +4,7 @@ const invitePhrases=['Deadline để đó, nghỉ tí với tôi!','Lên sân th
 let inviteIndex=-1,inviteRoom='office',inviteURL='',inviteMessage='',checkinBlob=null;
 function shareStatus(t){$('shareStatus').textContent=t}
 function refreshInvite(){inviteIndex=(inviteIndex+1+Math.floor(Math.random()*(invitePhrases.length-1)))%invitePhrases.length;inviteMessage=invitePhrases[inviteIndex];$('inviteText').textContent=inviteMessage+' · '+rooms[inviteRoom];$('inviteLink').value=inviteURL;$('inviteQR').src=SHARE_QR[inviteRoom];checkinBlob=null;$('checkinCanvas').hidden=true;$('saveCheckin').hidden=true;$('shareCheckin').hidden=true}
-function openSharing(){closeComposer();inviteRoom=room;inviteURL=shareBase+'?room='+encodeURIComponent(inviteRoom);$('inviteQR').hidden=true;shareStatus('');refreshInvite();$('shareDialog').showModal()}
+function openSharing(){closeComposer();inviteRoom=room;inviteURL=shareBase+'?room='+encodeURIComponent(inviteRoom);inviteURL=window.nghitiReferralURL?.(inviteURL)||inviteURL;$('inviteQR').hidden=true;shareStatus('');refreshInvite();$('shareDialog').showModal()}
 $('shareOpen').onclick=openSharing;$('shuffleInvite').onclick=refreshInvite;
 async function copyInvitation(){const text=inviteMessage+'\n'+inviteURL;try{await navigator.clipboard.writeText(text);shareStatus('Đã sao chép lời mời.');return true}catch{const ta=document.createElement('textarea');ta.value=text;$('shareDialog').append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch{}ta.remove();if(ok){shareStatus('Đã sao chép lời mời.');return true}$('inviteLink').select();shareStatus('Hãy sao chép link đã chọn.');return false}}
 $('copyInvite').onclick=copyInvitation;

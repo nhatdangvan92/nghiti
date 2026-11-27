@@ -113,3 +113,6 @@ Gợi ý cục bộ tách riêng khỏi chat, chữ Georgia/serif nghiêng vàng
 
 ## V5.6.3 – Contextual Chat
 Xem [HUONG-DAN-V5.6.3.md](HUONG-DAN-V5.6.3.md) để cấu hình AI, giới hạn yêu cầu và kiểm thử.
+
+## V5.7 – Growth & Viral
+35 trang nội dung tiếng Việt, sitemap 39 URL, OG riêng, thống kê nội bộ có đồng ý, Google Analytics 4 tùy chọn, Admin Basic Auth, referral, chia sẻ câu hỏi và bài/thư theo quyền công khai của tác giả. Không đổi giao diện giải lao chính. Xem [HUONG-DAN-V5.7.md](HUONG-DAN-V5.7.md) để cập nhật dịch vụ Render hiện có, bật Admin, Search Console, GA và kiểm tra quyền riêng tư. Chưa deploy production; mọi số liệu trong screenshot là kiểm thử.

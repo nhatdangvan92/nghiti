@@ -1,5 +1,5 @@
 // Cloudflare Pages same-origin proxy. No credentials/secret required; no open proxy.
-const allowed={events:'GET',bulletins:'GET',radio:'GET',chat:'POST',report:'POST',feedback:'POST',social:'POST'};
+const allowed={events:'GET',bulletins:'GET',radio:'GET',chat:'POST',report:'POST',feedback:'POST',social:'POST',growth:'POST'};
 const fail=(status,error)=>new Response(JSON.stringify({error}),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
 export async function onRequest({request,env}){
  const u=new URL(request.url),name=u.pathname.slice('/api/'.length),method=request.method;
