@@ -93,3 +93,6 @@ Cherry Radio Music 247 được ghim sẵn trong danh sách (kể cả demo HTML
 - Không cam kết khả năng chịu tải đông; giới hạn IP backend có thể dùng chung qua proxy; giám sát và tinh chỉnh nếu thực tế chặn nhiều người. Cần kiểm tra thật trên Safari/iOS, Zalo/Facebook in-app, bản PWA, link social, và khả năng tương thích SSE/cookie Cloudflare trước khi quảng bá rộng. Quyền nhúng stream/RSS, điều khoản nguồn dữ liệu, moderation, lưu trữ lâu dài vẫn như bản cũ.
 - Tài liệu chính thức: https://developers.cloudflare.com/pages/get-started/git-integration/ ; https://developers.cloudflare.com/pages/functions/routing/ ; https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
 - QR engine: QRCode for JavaScript (Kazuhiko Arase) được đóng gói từ qrcode-terminal 0.12.0; license trong vendor/qrcode. Không cần cài dependency ngoài để build.
+
+## V5.5.4.1 — Gợi ý giữa màn hình
+Gợi ý cục bộ tách riêng khỏi chat, chữ Georgia/serif nghiêng vàng kem, trôi từ dưới lên theo trục giữa trong 9 giây, lần lượt 5 mẹo, cách nhau 12,5 giây. Không hiện trong Zen, Office, phòng im lặng hoặc lúc nhập chat/mở hộp thoại. Không gửi mẹo lên máy chủ. Tôn trọng chế độ giảm chuyển động. Giữ tên miền và cấu hình Render hiện tại.

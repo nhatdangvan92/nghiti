@@ -9,9 +9,9 @@ with sync_playwright() as p:
   page.locator('#room').select_option('rain');page.locator('#shareOpen').click();assert page.locator('#shareDialog').is_visible();assert page.locator('#inviteLink').input_value()=='https://nghiti.onrender.com/?room=rain'
   old=page.locator('#inviteText').inner_text();page.locator('#shuffleInvite').click();assert old!=page.locator('#inviteText').inner_text()
   page.locator('#showQR').click();assert page.locator('#inviteQR').is_visible();assert page.evaluate('document.querySelector("#inviteQR").naturalWidth>0')
-  page.locator('#checkin').click();page.wait_for_timeout(250);assert page.evaluate('checkinBlob && checkinBlob.size>1000');assert page.locator('#saveCheckin').is_visible()
+  page.locator('#checkin').click();page.wait_for_function('checkinBlob && checkinBlob.size>1000',timeout=5000);assert page.locator('#saveCheckin').is_visible()
   if w==390:page.screenshot(path='/tmp/NGHI-TI-V5.5.3-sharing.png');Path('/tmp/NGHI-TI-V5.5.3-checkin.png').write_bytes(__import__('base64').b64decode(page.evaluate('$("checkinCanvas").toDataURL().split(",")[1]')))
-  page.locator('#feedbackOpen').click();page.locator('#feedbackRating').select_option('5');page.locator('#feedbackSend').click();assert 'demo' in page.locator('#feedbackStatus').inner_text();assert not errors,errors
+  page.locator('#feedbackOpen').click();page.locator('#openFeedbackForm').click();page.locator('#feedbackRating').select_option('5');page.locator('#feedbackSend').click();assert 'demo' in page.locator('#feedbackStatus').inner_text();assert not errors,errors
   page.close();print('PASS simulated UI',w,h)
  # Verify incoming room using a query override in the offline test document
  page=b.new_page();page.set_content('<script>HTMLMediaElement.prototype.play=()=>Promise.reject(new Error("offline"));</script>'+html.replace('new URLSearchParams(location.search).get("room")','new URLSearchParams("?room=street").get("room")'));assert page.evaluate('room==="street" && audio.room==="street"');print('PASS invite room parsing (simulated query)');b.close()
